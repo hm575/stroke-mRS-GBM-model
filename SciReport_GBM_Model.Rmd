@@ -1,0 +1,42 @@
+---
+title: "Example application of the GBM model to predict Modified Rankin Score"
+author: "Havell Markus"
+output: github_document
+---
+
+## Load packages
+
+```{r, warning=FALSE, message=FALSE}
+library("dplyr")
+library("data.table")
+library("caret")
+```
+
+## Load example data
+
+* Each column represents a feature 
+* Gender; 1=male,0=females
+* mRS_binary; 1=mRS≤2, 2=mRS≥3
+* Race and ethnicity are also encoded into individual binary vectors
+* Remaining columns are ICD-10 codes (e.g., `a419` = A41.9, `e11319` = E11.319)
+
+```{r}
+load("example_data.RData")
+head(example_data)
+```
+
+## Appy model
+
+* Load the GBM model and apply to the example data
+
+```{r}
+load("ALL_discharge_mrs_1_gbm_model.RData")
+gbm.caret.predict <- predict(gbm.caret, newdata=example_data, type="prob")
+head(gbm.caret.predict)
+```
+
+### Session info
+
+```{r}
+sessionInfo()
+```
